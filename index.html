@@ -304,6 +304,13 @@ footer .maker{margin-top:20px}
   // 방문·내려받기 누름 집계 — 날짜와 들어온 곳의 종류만 우리 서버에 「새로 쓰기」. 쿠키 없음. 실패해도 아무 일 없음
   (function(){
     if(location.protocol!=='https:'||location.hostname!=='nemoauto.github.io') return;
+    // 관리자 브라우저는 세지 않음 — 주소 끝에 ?nocount=1 로 한 번 열면 이 브라우저에 표시가 남는다(?nocount=0 이면 다시 셈)
+    try{var nq=/[?&]nocount=([01])/.exec(location.search);
+      if(nq){if(nq[1]==='1') localStorage.setItem('nemo_nocount','1'); else localStorage.removeItem('nemo_nocount');
+        var nb=document.createElement('div');nb.textContent=nq[1]==='1'?'이 브라우저는 이제 방문 집계에서 빠집니다':'이 브라우저도 다시 방문 집계에 들어갑니다';
+        nb.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:99';
+        document.body.appendChild(nb);setTimeout(function(){nb.remove()},5000);history.replaceState(null,'',location.pathname+location.hash)}
+      if(localStorage.getItem('nemo_nocount')==='1') return}catch(e){}
     var U='https://firestore.googleapis.com/v1/projects/nemo-recorder-free/databases/(default)/documents/visits';
     function from(){var r=document.referrer||'',h;if(!r) return 'direct';try{h=new URL(r).hostname}catch(e){return 'other'}
       if(h===location.hostname) return 'direct';
