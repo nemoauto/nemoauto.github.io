@@ -1,0 +1,74 @@
+# 네모오토 업무기록기 1.5.8 예약 배포 — 2026-12-18 10:00(한국 시간), PC 를 켜지 않아도 GitHub 서버에서 돈다.
+# 초안 릴리스 v1.5.8 지문 확인 → 릴리스 공개 → version.json·index.html 고쳐 push(웹페이지 자동 반영).
+# 손으로 돌릴 때(Actions 탭 Run workflow) dry=true 면 확인만 한다. 2026 년이 아니거나 이미 1.5.8 이면 아무것도 안 한다.
+name: 1.5.8 예약 배포
+on:
+  schedule:
+    - cron: '0 1 18 12 *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '확인만(바꾸지 않음)'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: release-158
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 배포
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && '1' || '0' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys
+          from datetime import datetime, timezone, timedelta
+          VER = "1.5.8"
+          SHA = "7b78c262dedc2eadc2d91010ac1e05637cb35f8665837426beba247d184392f3"
+          SIZE = 46987264
+          ZIP_MB = 49
+          DRY = os.environ["DRY"] == "1"
+          now = datetime.now(timezone(timedelta(hours=9)))
+          print("한국 시간", now, "dry", DRY)
+          if os.environ["EVENT"] == "schedule" and now.year != 2026:
+              print("2026 년이 아님 — 건너뜀"); sys.exit(0)
+          def run(*c):
+              r = subprocess.run(list(c), capture_output=True, text=True)
+              if r.returncode:
+                  print(r.stdout, r.stderr); sys.exit(f"실패: {c[:3]}")
+              return r.stdout
+          rel = json.loads(run("gh", "release", "view", "v" + VER, "--json", "isDraft,assets"))
+          exe = [a for a in rel["assets"] if a["name"] == f"NemoAuto-WorkRecorder-{VER}.exe"]
+          if not exe or exe[0]["digest"] != "sha256:" + SHA or exe[0]["size"] != SIZE:
+              sys.exit("릴리스 EXE 지문이 신고한 파일과 다름 — 멈춤")
+          if not any(a["name"] == "NemoAuto-WorkRecorder.zip" for a in rel["assets"]):
+              sys.exit("릴리스에 zip 없음 — 멈춤")
+          print("릴리스 확인 draft", rel["isDraft"])
+          cur = json.load(open("version.json", encoding="utf-8"))
+          html = open("index.html", encoding="utf-8").read()
+          html2, n = re.subn(r"버전 [0-9.]+ · 약 [0-9]+MB", f"버전 {VER} · 약 {ZIP_MB}MB", html)
+          if cur.get("version") != VER and n != 1:
+              sys.exit(f"index.html 버전 줄을 못 찾음({n}) — 멈춤")
+          if DRY:
+              print("dry 끝 — 바꾼 것 없음"); sys.exit(0)
+          if rel["isDraft"]:
+              run("gh", "release", "edit", "v" + VER, "--draft=false", "--latest")
+              print("릴리스 공개")
+          if cur.get("version") == VER:
+              print("version.json 이미", VER); sys.exit(0)
+          url = f"https://github.com/nemoauto/nemoauto.github.io/releases/download/v{VER}/NemoAuto-WorkRecorder-{VER}.exe"
+          open("version.json", "w", encoding="utf-8", newline="").write(json.dumps(
+              {"version": VER, "notice": "", "url": url, "sha256": SHA, "size": SIZE}, ensure_ascii=False, separators=(",", ":")))
+          open("index.html", "w", encoding="utf-8", newline="").write(html2)
+          run("git", "config", "user.name", "nemoauto")
+          run("git", "config", "user.email", "nemoauto@users.noreply.github.com")
+          run("git", "add", "version.json", "index.html")
+          run("git", "commit", "-m", f"{VER} — 녹화할 모니터 고르기·바뀐 점 안내")
+          run("git", "push")
+          print("웹 version.json·index.html push — 배포 끝")
+          PY
