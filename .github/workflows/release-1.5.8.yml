@@ -67,6 +67,23 @@ jobs:
                   print("안내 글 넣음: " + at[:12])
               else:
                   print("안내 글 자리 못 찾음 — 건너뜀: " + at[:12])
+          # 새 시연 그림(img/158)까지 넣은 완성본 — site-1.5.8 가지에서 가져온다. 홈페이지가 그 뒤로 바뀌었거나 못 가져오면 위의 글만 고친 판으로 낸다.
+          BASE = "3c8b807d6bbb9ee2c533e93d24850aa14b5077d1"
+          full = False
+          try:
+              if run("git", "hash-object", "index.html").strip() != BASE:
+                  print("홈페이지가 완성본을 만든 뒤 바뀜 — 그림은 건너뛰고 글만 고침")
+              else:
+                  run("git", "fetch", "--depth=1", "origin", "site-1.5.8")
+                  done = run("git", "show", "FETCH_HEAD:index.html")
+                  pics = run("git", "ls-tree", "--name-only", "FETCH_HEAD", "img/158/").split()
+                  if f"버전 {VER} · 약 {ZIP_MB}MB" in done and len(pics) == 9:
+                      html2, full = done, True
+                      print("완성본 확인 — 그림", len(pics))
+                  else:
+                      print("완성본이 이상함 — 글만 고침", len(pics))
+          except (SystemExit, Exception) as e:
+              print("완성본을 못 가져옴 — 글만 고침:", e)
           if DRY:
               print("dry 끝 — 바꾼 것 없음"); sys.exit(0)
           if rel["isDraft"]:
@@ -80,6 +97,8 @@ jobs:
           open("index.html", "w", encoding="utf-8", newline="").write(html2)
           run("git", "config", "user.name", "nemoauto")
           run("git", "config", "user.email", "nemoauto@users.noreply.github.com")
+          if full:
+              run("git", "checkout", "FETCH_HEAD", "--", "img/158")
           run("git", "add", "version.json", "index.html")
           run("git", "commit", "-m", f"{VER} — 녹화할 모니터 고르기·음성 설명·영상 품질")
           run("git", "push")
