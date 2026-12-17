@@ -54,6 +54,19 @@ jobs:
           html2, n = re.subn(r"버전 [0-9.]+ · 약 [0-9]+MB", f"버전 {VER} · 약 {ZIP_MB}MB", html)
           if cur.get("version") != VER and n != 1:
               sys.exit(f"index.html 버전 줄을 못 찾음({n}) — 멈춤")
+          # 1.5.8 새 기능 안내 두 줄. 자리를 못 찾아도 배포는 멈추지 않는다(글만 빠짐).
+          for at, add in (
+                  ("평소처럼 일합니다.</strong>",
+                   "<span>모니터가 여러 대면 녹화할 화면을 고를 수 있습니다. 말로 설명하려면 「음성 설명」을 켜고, 컴퓨터가 느리면 「영상 품질」을 조정하세요.</span>"),
+                  ("다른 사람 PC에 몰래 설치하지 마세요.</li>",
+                   "<li>「음성 설명」을 켜면 말한 내용도 기록 파일에 들어갑니다.</li>")):
+              if add in html2:
+                  continue
+              if html2.count(at) == 1:
+                  html2 = html2.replace(at, at + add)
+                  print("안내 글 넣음: " + at[:12])
+              else:
+                  print("안내 글 자리 못 찾음 — 건너뜀: " + at[:12])
           if DRY:
               print("dry 끝 — 바꾼 것 없음"); sys.exit(0)
           if rel["isDraft"]:
