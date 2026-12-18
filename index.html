@@ -65,27 +65,27 @@ h1{position:relative}
 .fig figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
 .barfig{--bh:45px;display:flex;justify-content:space-between;height:calc(var(--bh) - 2px);background:#fff;overflow:hidden}
 .barfig span{flex:none;overflow:hidden;display:flex}
-.barfig img{flex:none;width:calc(var(--bh)*780/45);max-width:none;height:var(--bh);margin-top:-1px}
+.barfig img{flex:none;width:calc(var(--bh)*870/45);max-width:none;height:var(--bh);margin-top:-1px}
 .barfig .bl{width:calc(var(--bh)*175/45)}
 .barfig .bl img{margin-left:-1px}
-.barfig .br{--n:334;width:calc(var(--bh)*var(--n)/45)}
-.barfig .br img{margin-left:calc(var(--bh)*(var(--n) - 780)/45 + 1px)}
-.demo{position:relative;aspect-ratio:980/600;overflow:hidden;background:var(--tint);container-type:inline-size}
+.barfig .br{--n:437;width:calc(var(--bh)*var(--n)/45)}
+.barfig .br img{margin-left:calc(var(--bh)*(var(--n) - 870)/45 + 1px)}
+.demo{position:relative;aspect-ratio:980/660;overflow:hidden;background:var(--tint);container-type:inline-size}
 .demo>img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .demo>img.on{opacity:1}
-.demo .hi{position:absolute;left:26.33%;top:24%;width:68.88%;height:6.67%;background:var(--cta);opacity:0;transition:opacity .5s ease}
+.demo .hi{position:absolute;left:26.33%;top:21.82%;width:68.88%;height:6.06%;background:var(--cta);opacity:0;transition:opacity .5s ease}
 .demo .hi.on{opacity:.12}
 .demo .rec{position:absolute;inset:0;background:var(--tint);opacity:0;transition:opacity .25s ease}
 .demo .rec.on{opacity:1}
 .demo .bar{position:absolute;left:9%;top:26%;width:82%;container-type:inline-size}
 .demo .bar img{width:100%;height:auto}
 .demo .bar span{position:absolute;top:20%;height:60%;display:flex;align-items:center;background:#fff;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.demo .bar .dot{left:1.5%;width:2.6%;justify-content:center}
-.demo .bar .dot::before{content:"";width:1.35cqw;aspect-ratio:1;border-radius:50%;background:#E5322D}
+.demo .bar .dot{left:1.3%;width:2.3%;justify-content:center}
+.demo .bar .dot::before{content:"";width:1.21cqw;aspect-ratio:1;border-radius:50%;background:#E5322D}
 .demo .rec.on .dot::before{animation:blink 1.1s steps(1,end) infinite}
 @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.15}}
-.demo .bar .tm{left:4.6%;width:8%;font-size:2.25cqw;color:var(--ink)}
-.demo .bar .ct{left:14.6%;width:11%;font-size:1.62cqw;color:var(--cta)}
+.demo .bar .tm{left:4.2%;width:7.4%;font-size:2.02cqw;color:var(--ink)}
+.demo .bar .ct{left:13.1%;width:10.6%;font-size:1.45cqw;color:var(--cta)}
 .demo .libm,.demo .barm{display:none}
 .demo .rec p{position:absolute;left:9%;width:82%;top:46%;text-align:center;font-size:2.1cqw;font-weight:600;color:var(--soft);letter-spacing:-0.01em}
 .demo .cur{position:absolute;left:78%;top:82%;width:2.1%;min-width:13px;opacity:0;transition:left .75s cubic-bezier(.5,0,.2,1),top .75s cubic-bezier(.5,0,.2,1),transform .12s ease,opacity .3s ease;transform-origin:10% 5%;pointer-events:none}
@@ -161,6 +161,7 @@ footer .maker{margin-top:20px}
   .rules-list li::before{left:2px}
   footer{margin-top:72px}
 }
+@media (max-width:720px){.barfig .br{--n:168}}
 @media (max-width:380px){.barfig{--bh:36px!important}}
 @media (max-width:560px){
   .crop{overflow:hidden}
@@ -170,20 +171,20 @@ footer .maker{margin-top:20px}
   .demo .bar{display:none}
   .demo .barm{display:flex;justify-content:space-between;position:absolute;left:24.5%;top:22%;width:45.9%;--bh:5.95cqw;height:calc(var(--bh) - 2px);background:#fff;outline:1px solid var(--line);overflow:hidden}
   .demo .barm>span{flex:none;overflow:hidden;display:flex;position:relative}
-  .demo .barm img{flex:none;width:calc(var(--bh)*780/45);max-width:none;height:var(--bh);margin-top:-1px}
+  .demo .barm img{flex:none;width:calc(var(--bh)*870/45);max-width:none;height:var(--bh);margin-top:-1px}
   .demo .barm .bl{width:calc(var(--bh)*175/45)}
   .demo .barm .bl img{margin-left:-1px}
-  .demo .barm .br{width:calc(var(--bh)*158/45)}
-  .demo .barm .br img{margin-left:calc(var(--bh)*(158 - 780)/45 + 1px)}
+  .demo .barm .br{width:calc(var(--bh)*168/45)}
+  .demo .barm .br img{margin-left:calc(var(--bh)*(168 - 870)/45 + 1px)}
   .demo .barm .bl span{position:absolute;top:18%;height:64%;display:flex;align-items:center;background:#fff;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
   .demo .barm .dot{left:6%;width:12%;justify-content:center}
   .demo .barm .dot::before{content:"";width:calc(var(--bh)*.24);aspect-ratio:1;border-radius:50%;background:#E5322D}
   .demo .barm .tm{left:20%;width:38%;font-size:calc(var(--bh)*.39);color:var(--ink)}
   .demo .barm .ct{left:63%;right:0;font-size:calc(var(--bh)*.28);color:var(--cta)}
   .demo .rec p{left:23.47%;width:47.96%;top:40%}
-  .demo .libm{display:block;position:absolute;left:23.47%;top:0;width:47.96%;height:71.67%;opacity:0;background:#fff}
+  .demo .libm{display:block;position:absolute;left:23.47%;top:0;width:47.96%;height:65.15%;opacity:0;background:#fff}
   .demo.at-lib .libm{opacity:1}
-  .demo .libm i{position:absolute;top:0;bottom:0;width:50%;background:url(img/lib.png) no-repeat;background-size:417.02% auto}
+  .demo .libm i{position:absolute;top:0;bottom:0;width:50%;background:url(img/158/lib.png) no-repeat;background-size:417.02% auto}
   .demo .libm i:first-child{left:0;background-position:30.87% 0}
   .demo .libm i+i{left:50%;background-position:97.99% 0}
   .demo .hi2{position:absolute;left:6%;top:33.5%;width:87.2%;height:9.3%;background:var(--cta);opacity:0;transition:opacity .5s ease}
@@ -191,7 +192,7 @@ footer .maker{margin-top:20px}
   .barfig{--bh:40px}
   .play{width:56px;height:56px;margin:-28px 0 0 -28px}
   .play::after{left:22px;top:17px;border-width:11px 0 11px 18px}
-  .barfig .br{--n:158}
+  .barfig .br{--n:168}
 }
 </style>
 </head>
@@ -217,25 +218,25 @@ footer .maker{margin-top:20px}
     <p>그 기록을 AI(클로드, GPT 등)에 주면 자동화 프로그램을 쉽게 만들 수 있습니다.</p>
     <div class="get">
       <a class="btn" href="https://github.com/nemoauto/nemoauto.github.io/releases/latest/download/NemoAuto-WorkRecorder.zip" data-cta>무료로 내려받기</a>
-      <p class="meta">윈도우 10·11 · 버전 1.5.7 · 약 36MB · 로그인 없음</p>
+      <p class="meta">윈도우 10·11 · 버전 1.5.8 · 약 49MB · 로그인 없음</p>
     </div>
     <p class="safe" data-safe>녹화된 파일은 로컬(사용자분의 PC)에만 저장됩니다.</p>
 
     <figure class="fig">
       <div class="frame crop form"><div class="demo" role="img" aria-label="업무 이름에 '발주 등록'을 적고, 참고 서류 두 개를 붙이고, 녹화 시작을 누르면 녹화 막대가 뜹니다. 정지를 누르면 녹화함에 '발주 등록' 한 줄이 생깁니다.">
-        <img data-f="s0" src="img/s0.png" width="980" height="600" alt="">
-        <img data-f="n1" src="img/n1.png" width="980" height="600" alt="">
-        <img data-f="n2" src="img/n2.png" width="980" height="600" alt="">
-        <img data-f="n3" src="img/n3.png" width="980" height="600" alt="">
-        <img data-f="n4" src="img/n4.png" width="980" height="600" alt="">
-        <img data-f="d1" src="img/d1.png" width="980" height="600" alt="">
-        <img data-f="d2" class="on" src="img/d2.png" width="980" height="600" alt="">
-        <img data-f="lib" src="img/lib.png" width="980" height="600" alt="">
+        <img data-f="s0" src="img/158/s0.png" width="980" height="660" alt="">
+        <img data-f="n1" src="img/158/n1.png" width="980" height="660" alt="">
+        <img data-f="n2" src="img/158/n2.png" width="980" height="660" alt="">
+        <img data-f="n3" src="img/158/n3.png" width="980" height="660" alt="">
+        <img data-f="n4" src="img/158/n4.png" width="980" height="660" alt="">
+        <img data-f="d1" src="img/158/d1.png" width="980" height="660" alt="">
+        <img data-f="d2" class="on" src="img/158/d2.png" width="980" height="660" alt="">
+        <img data-f="lib" src="img/158/lib.png" width="980" height="660" alt="">
         <span class="hi" aria-hidden="true"></span>
         <div class="libm" aria-hidden="true"><i></i><i></i><span class="hi2"></span></div>
         <div class="rec" aria-hidden="true">
-          <div class="bar" data-stop=".955"><img src="img/bar.png" width="780" height="45" alt=""><span class="dot"></span><span class="tm">00:01</span><span class="ct">기록 0건</span></div>
-          <div class="barm" data-stop=".88"><span class="bl"><img src="img/bar.png" width="780" height="45" alt=""><span class="dot"></span><span class="tm">00:01</span><span class="ct">기록 0건</span></span><span class="br"><img src="img/bar.png" width="780" height="45" alt=""></span></div>
+          <div class="bar" data-stop=".946"><img src="img/158/bar.png" width="870" height="45" alt=""><span class="dot"></span><span class="tm">00:01</span><span class="ct">기록 0건</span></div>
+          <div class="barm" data-stop=".88"><span class="bl"><img src="img/158/bar.png" width="870" height="45" alt=""><span class="dot"></span><span class="tm">00:01</span><span class="ct">기록 0건</span></span><span class="br"><img src="img/158/bar.png" width="870" height="45" alt=""></span></div>
           <p>평소처럼 일하는 동안 기록됩니다.</p>
         </div>
         <span class="rip" aria-hidden="true"></span>
@@ -253,9 +254,9 @@ footer .maker{margin-top:20px}
       <h2><span class="no">2</span>사용법 세 단계</h2>
       <ol class="steps">
         <li><div><strong>내려받아 압축을 풀고 실행합니다.</strong><span>zip 파일을 오른쪽 클릭해 「압축 풀기」를 누른 뒤, 폴더 안의 「네모오토 업무기록기」를 실행합니다. 사용법 PDF와 영상도 같이 들어 있습니다. 설치는 스스로 됩니다. 바탕화면에 "네모오토 업무기록기"가 생깁니다.</span></div></li>
-        <li><div><strong>업무 이름을 적고 녹화를 누른 뒤, 평소처럼 일합니다.</strong>
+        <li><div><strong>업무 이름을 적고 녹화를 누른 뒤, 평소처럼 일합니다.</strong><span>모니터가 여러 대면 녹화할 화면을 고를 수 있습니다. 말로 설명하려면 「음성 설명」을 켜고, 컴퓨터가 느리면 「영상 품질」을 조정하세요.</span>
           <figure class="fig">
-            <div class="frame barfig"><span class="bl"><img src="img/bar.png" width="780" height="45" alt="녹화 중에 보이는 막대. 빨간 점, 지난 시간, 기록 건수가 왼쪽에, 일시정지와 정지 단추가 오른쪽에 있습니다."></span><span class="br"><img src="img/bar.png" width="780" height="45" alt=""></span></div>
+            <div class="frame barfig"><span class="bl"><img src="img/158/bar.png" width="870" height="45" alt="녹화 중에 보이는 막대. 빨간 점, 지난 시간, 기록 건수가 왼쪽에, 일시정지와 정지 단추가 오른쪽에 있습니다."></span><span class="br"><img src="img/158/bar.png" width="870" height="45" alt=""></span></div>
             <figcaption><b>그림 2</b>녹화 중에 보이는 막대. 일시정지와 정지가 여기에 있습니다.</figcaption>
           </figure></div></li>
         <li><div><strong>끝내면 바탕화면 "업무기록" 폴더에 기록 묶음이 생깁니다.</strong><span>이것을 쓰시는 AI에 주면 됩니다.</span></div></li>
@@ -266,7 +267,7 @@ footer .maker{margin-top:20px}
       <h2><span class="no">3</span>꼭 지켜 주세요</h2>
       <p class="rules-lead indent">기록을 AI에 주면, 녹화된 내용도 그대로 전달됩니다.</p>
       <p class="indent">기록 파일에는 녹화하는 동안 찍힌 화면과 입력한 글자가 모두 들어 있습니다. 그래서 쓰시는 AI(클로드, GPT 등)에 주면 그 내용도 함께 전달됩니다. 아래를 반드시 지켜 주세요.</p>
-      <ul class="rules-list"><li>비밀번호를 넣을 때는 일시정지를 누르세요.</li><li>녹화 중에는 메신저를 열지 마세요.</li><li>녹화 전에 윈도우 알림을 꺼 주세요(방해 금지 모드). 메일이나 메신저 알림이 화면에 뜨면 그대로 녹화됩니다.</li><li>개인정보나 민감한 내용이 화면에 보이지 않게 하세요.</li><li>AI에 주기 전에 녹화된 영상을 한 번 보세요. 비밀번호나 개인정보가 찍혔다면 그 녹화는 주지 말고, 지운 뒤 다시 녹화하세요.</li><li>회사 자료라면 회사의 AI 사용 규정을 먼저 확인하세요.</li><li>본인 PC에서 본인 업무에만 쓰세요. 다른 사람 PC에 몰래 설치하지 마세요.</li></ul>
+      <ul class="rules-list"><li>비밀번호를 넣을 때는 일시정지를 누르세요.</li><li>녹화 중에는 메신저를 열지 마세요.</li><li>녹화 전에 윈도우 알림을 꺼 주세요(방해 금지 모드). 메일이나 메신저 알림이 화면에 뜨면 그대로 녹화됩니다.</li><li>개인정보나 민감한 내용이 화면에 보이지 않게 하세요.</li><li>AI에 주기 전에 녹화된 영상을 한 번 보세요. 비밀번호나 개인정보가 찍혔다면 그 녹화는 주지 말고, 지운 뒤 다시 녹화하세요.</li><li>회사 자료라면 회사의 AI 사용 규정을 먼저 확인하세요.</li><li>본인 PC에서 본인 업무에만 쓰세요. 다른 사람 PC에 몰래 설치하지 마세요.</li><li>「음성 설명」을 켜면 말한 내용도 기록 파일에 들어갑니다.</li></ul>
       <p class="rules-note">카카오톡 등 일부 메신저 창과 비밀번호 칸은 가려지도록 설계했지만, 모든 메신저를 가리지는 못하며 완벽하게 가려지지 않는 경우가 있을 수 있습니다.</p>
     </section>
 
@@ -341,9 +342,9 @@ footer .maker{margin-top:20px}
     function clock(p){var s=Math.round(1+p*221);var a=two(Math.floor(s/60))+':'+two(s%60),c='기록 '+Math.round(p*86)+'건',i;for(i=0;i<tms.length;i++){tms[i].textContent=a;cts[i].textContent=c}}
     function count(){var t0=performance.now();(function step(now){var p=Math.max(0,Math.min(1,(now-t0)/3000));clock(p);if(p<1) raf=requestAnimationFrame(step)})(t0)}
     function first(){show('s0');d.classList.remove('at-lib');rec.classList.remove('on');hi.classList.remove('on');hi2.classList.remove('on');clock(0);at(78,82)}
-    var T=[[0,first],[700,function(){at(47.96,23.6)}],[1500,click],[1750,function(){show('n1')}],[2000,function(){show('n2')}],[2250,function(){show('n3')}],[2500,function(){show('n4')}],
-      [3100,function(){at(65.2,36.2)}],[3900,click],[4150,function(){show('d1')}],[4850,function(){show('d2')}],
-      [5500,function(){at(47.96,65)}],[6300,click],[6600,function(){rec.classList.add('on');count()}],
+    var T=[[0,first],[700,function(){at(47.96,21.45)}],[1500,click],[1750,function(){show('n1')}],[2000,function(){show('n2')}],[2250,function(){show('n3')}],[2500,function(){show('n4')}],
+      [3100,function(){at(65.2,32.95)}],[3900,click],[4150,function(){show('d1')}],[4850,function(){show('d2')}],
+      [5500,function(){at(47.96,59.1)}],[6300,click],[6600,function(){rec.classList.add('on');count()}],
       [8700,function(){var k=d.querySelector('.bar');if(!k.offsetWidth) k=d.querySelector('.barm');at((k.offsetLeft+k.offsetWidth*parseFloat(k.dataset.stop))/d.offsetWidth*100,(k.offsetTop+k.offsetHeight*.55)/d.offsetHeight*100)}],[9900,click],[10200,function(){show('lib');d.classList.add('at-lib');rec.classList.remove('on');at(52,50)}],[10600,function(){hi.classList.add('on');hi2.classList.add('on')}]];
     function stop(){on=false;tmr.forEach(clearTimeout);tmr=[];cancelAnimationFrame(raf)}
     function play(){stop();on=true;d.classList.add('live');T.forEach(function(s){tmr.push(setTimeout(s[1],s[0]))});tmr.push(setTimeout(play,14200))}
